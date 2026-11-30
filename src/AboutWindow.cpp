@@ -15,7 +15,6 @@
 #include <Size.h>
 #include <String.h>
 #include <StringView.h>
-#include <TabView.h>
 #include <View.h>
 
 static constexpr int32 kIconSize = 32;
@@ -110,7 +109,6 @@ static BView *createCreditsView() {
 	view->SetViewUIColor(B_PANEL_BACKGROUND_COLOR);
 
 	BLayoutBuilder::Group<>(view, B_VERTICAL, 5.0f)
-		.SetInsets(12.0f)
 		.Add(heading("project heading", "Project"))
 		.Add(new BStringView("modernisation", "Modernised and maintained by Sikosis"))
 		.AddStrut(8.0f)
@@ -121,29 +119,7 @@ static BView *createCreditsView() {
 		.AddStrut(8.0f)
 		.Add(heading("thanks heading", "Special Thanks"))
 		.Add(new BStringView("thanks one", "Sergei Dolgov, Roman Kopko and Ilya Nedoluzhko"))
-		.Add(new BStringView("thanks two", "The Haiku project and HaikuArchives community"))
-		.AddGlue();
-
-	return view;
-}
-//---------------------------------------------------------------------------------------------------------------------------------//
-
-
-static BView *createLicencesView() {
-	BView *view = new BView("Licences", B_WILL_DRAW);
-	view->SetViewUIColor(B_PANEL_BACKGROUND_COLOR);
-
-	BLayoutBuilder::Group<>(view, B_VERTICAL, 5.0f)
-		.SetInsets(12.0f)
-		.Add(heading("date licence heading", "DateReplicant"))
-		.Add(new BStringView("date licence",
-			"The imported Date 0.01 source did not include licence terms."))
-		.AddStrut(8.0f)
-		.Add(heading("haiku licence heading", "Haiku"))
-		.Add(new BStringView("haiku licence", "Haiku APIs are provided under the MIT License."))
-		.Add(new LinkView("haiku licence link", "MIT License",
-			"https://opensource.org/license/mit"))
-		.AddGlue();
+		.Add(new BStringView("thanks two", "The Haiku project and HaikuArchives community"));
 
 	return view;
 }
@@ -223,11 +199,7 @@ AboutWindow::AboutWindow():
 	BString version_text = appVersion();
 	BStringView *version = new BStringView("version", version_text.String());
 	BStringView *description = new BStringView("description",
-		"Graphical and text date replicants for Haiku.");
-
-	BTabView *tabs = new BTabView("about tabs", B_WIDTH_FROM_LABEL);
-	tabs->AddTab(createCreditsView());
-	tabs->AddTab(createLicencesView());
+		"Graphical Date Replicant for Haiku.");
 
 	BButton *close_button = new BButton("close", "Close",
 		new BMessage(B_QUIT_REQUESTED));
@@ -248,7 +220,7 @@ AboutWindow::AboutWindow():
 			.End()
 		.End()
 		.Add(new BSeparatorView(B_HORIZONTAL))
-		.Add(tabs, 1.0f)
+		.Add(createCreditsView())
 		.AddGroup(B_HORIZONTAL, 0.0f)
 			.AddGlue()
 			.Add(close_button)

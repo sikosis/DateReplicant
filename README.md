@@ -69,9 +69,8 @@ controls the complete date shown by the compact Deskbar item; existing settings
 files are upgraded with the default value automatically.
 
 The same right-click menu includes **About DateReplicant…**, which opens the
-project's About window with its version, credits, source link and licence
-information. The compact text item's menu also includes **Quit**, which removes
-that item from Deskbar.
+project's About window with its version, credits and source link. The compact
+text item's menu also includes **Quit**, which removes that item from Deskbar.
 
 ## Heritage
 
