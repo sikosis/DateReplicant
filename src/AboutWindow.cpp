@@ -18,6 +18,9 @@
 #include <TabView.h>
 #include <View.h>
 
+static constexpr int32 kIconSize = 32;
+static constexpr int32 kDisplayedIconSize = 2 * kIconSize;
+
 class IconView: public BView {
 	public:
 		IconView(BBitmap *icon);
@@ -49,7 +52,8 @@ static BBitmap *loadAppIcon() {
 	if (app_file.InitCheck() != B_OK)
 		return NULL;
 
-	BBitmap *icon = new BBitmap(BRect(0, 0, 31, 31), B_RGBA32);
+	BBitmap *icon = new BBitmap(BRect(0, 0, kIconSize - 1, kIconSize - 1),
+		B_RGBA32);
 	if (icon->InitCheck() != B_OK) {
 		delete icon;
 		return NULL;
@@ -149,8 +153,7 @@ static BView *createLicencesView() {
 IconView::IconView(BBitmap *application_icon):
 	BView("application icon", B_WILL_DRAW), icon(application_icon) {
 	SetViewUIColor(B_PANEL_BACKGROUND_COLOR);
-	SetExplicitMinSize(BSize(96, 96));
-	SetExplicitMaxSize(BSize(96, 96));
+	SetExplicitSize(BSize(kDisplayedIconSize - 1, kDisplayedIconSize - 1));
 }
 //---------------------------------------------------------------------------------------------------------------------------------//
 
@@ -168,7 +171,8 @@ void IconView::Draw(BRect update_rect) {
 
 	SetDrawingMode(B_OP_ALPHA);
 	SetBlendingMode(B_PIXEL_ALPHA, B_ALPHA_OVERLAY);
-	DrawBitmap(icon, icon->Bounds(), Bounds(), B_FILTER_BITMAP_BILINEAR);
+	// Keep the original pixels sharp at an integer scale.
+	DrawBitmap(icon, icon->Bounds(), Bounds());
 }
 //---------------------------------------------------------------------------------------------------------------------------------//
 
@@ -208,7 +212,7 @@ void LinkView::MouseDown(BPoint point) {
 
 
 AboutWindow::AboutWindow():
-	BWindow(BRect(0, 0, 640, 620), "About DateReplicant", B_TITLED_WINDOW,
+	BWindow(BRect(0, 0, 420, 360), "About DateReplicant", B_TITLED_WINDOW,
 		B_NOT_RESIZABLE | B_NOT_ZOOMABLE | B_AUTO_UPDATE_SIZE_LIMITS
 			| B_CLOSE_ON_ESCAPE) {
 	BStringView *title = new BStringView("title", "DateReplicant");
@@ -250,6 +254,7 @@ AboutWindow::AboutWindow():
 			.Add(close_button)
 		.End();
 
+	ResizeToPreferred();
 	CenterOnScreen();
 }
 //---------------------------------------------------------------------------------------------------------------------------------//
