@@ -32,6 +32,14 @@ graphical view's dragger to add the original display to Deskbar as well. The
 compact item uses the locale-aware format `%a %d %b %Y`, for example
 `Fri 23 Oct 2026`.
 
+## Build an HPKG
+
+Run `make hpkg` on Haiku to build the app and package it for the active
+architecture. The package includes a Deskbar Applications entry and is written
+to `dist/`, for example `dist/datereplicant-0.2-1-x86_64.hpkg`.
+Use `make hpkg PACKAGE_REVISION=2` to build another package for the same app
+version. The target preserves existing package files.
+
 ## Configuration
 
 On first launch, DateReplicant creates

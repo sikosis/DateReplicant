@@ -1,0 +1,24 @@
+name datereplicant
+version @VERSION@-@REVISION@
+architecture @ARCH@
+summary "Graphical and text date replicants for Haiku"
+description "Displays a configurable date in Deskbar as a graphical replicant or as compact text."
+vendor "Sikosis"
+packager "Sikosis"
+copyrights {
+	"Vlad B. (original Date 0.01)"
+	"Sikosis (DateReplicant)"
+}
+licenses {
+	"DateReplicant-Unspecified"
+}
+provides {
+	datereplicant = @VERSION@
+	app:DateReplicant = @VERSION@
+}
+requires {
+	haiku
+}
+urls {
+	"https://github.com/sikosis/DateReplicant"
+}
