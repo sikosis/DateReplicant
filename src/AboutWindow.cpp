@@ -70,7 +70,7 @@ static BBitmap *loadAppIcon() {
 
 
 static BString appVersion() {
-	BString version("Version 0.1");
+	BString version("Version unavailable");
 	app_info appInfo;
 	if (be_app->GetAppInfo(&appInfo) != B_OK)
 		return version;
@@ -118,8 +118,7 @@ static BView *createCreditsView() {
 			"Default background from the OBOS GUI prototype"))
 		.AddStrut(8.0f)
 		.Add(heading("thanks heading", "Special Thanks"))
-		.Add(new BStringView("thanks one", "Sergei Dolgov, Roman Kopko and Ilya Nedoluzhko"))
-		.Add(new BStringView("thanks two", "The Haiku project and HaikuArchives community"));
+		.Add(new BStringView("thanks original", "Sergei Dolgov, Roman Kopko and Ilya Nedoluzhko"))
 
 	return view;
 }
