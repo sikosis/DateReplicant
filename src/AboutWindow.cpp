@@ -118,7 +118,8 @@ static BView *createCreditsView() {
 			"Default background from the OBOS GUI prototype"))
 		.AddStrut(8.0f)
 		.Add(heading("thanks heading", "Special Thanks"))
-		.Add(new BStringView("thanks original", "Sergei Dolgov, Roman Kopko and Ilya Nedoluzhko"))
+		.Add(new BStringView("thanks original",
+			"Sergei Dolgov, Roman Kopko and Ilya Nedoluzhko"));
 
 	return view;
 }
