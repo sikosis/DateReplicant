@@ -187,7 +187,7 @@ void LinkView::MouseDown(BPoint point) {
 
 
 AboutWindow::AboutWindow():
-	BWindow(BRect(0, 0, 420, 360), "About DateReplicant", B_TITLED_WINDOW,
+	BWindow(BRect(0, 0, 420, 300), "About DateReplicant", B_TITLED_WINDOW,
 		B_NOT_RESIZABLE | B_NOT_ZOOMABLE | B_AUTO_UPDATE_SIZE_LIMITS
 			| B_CLOSE_ON_ESCAPE) {
 	BStringView *title = new BStringView("title", "DateReplicant");
