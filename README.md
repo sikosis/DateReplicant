@@ -76,6 +76,12 @@ refreshes the open graphical view and both Deskbar replicants. `TextString`
 controls the complete date shown by the compact Deskbar item; existing settings
 files are upgraded with the default value automatically.
 
+To start DateReplicant when Haiku boots, tick **Launch at startup** in Settings
+and choose **Save** or **Apply**. This copies the running executable to
+`/boot/home/config/settings/boot/launch/DateReplicant`. Untick the box and save
+to remove the startup copy. To refresh that copy after an upgrade, turn the
+setting off and back on from the updated application.
+
 The same right-click menu includes **About DateReplicant…**, which opens the
 project's About window with its version, credits and source link. The compact
 text item's menu also includes **Quit**, which removes that item from Deskbar.

@@ -1,5 +1,6 @@
 #include <Application.h>
 #include <Button.h>
+#include <CheckBox.h>
 #include <Deskbar.h>
 #include <Errors.h>
 #include <File.h>
@@ -24,6 +25,7 @@
 #include "AppMessages.h"
 #include "DateTextView.h"
 #include "SettingsWindow.h"
+#include "StartupLaunch.h"
 
 extern const char *settings_file;
 
@@ -152,6 +154,7 @@ SettingsWindow::SettingsWindow():
 	editor->SetFontAndColor(be_fixed_font);
 	editor->SetWordWrap(false);
 	editor->SetDoesUndo(true);
+	startup_checkbox = new BCheckBox("startup", "Launch at startup", NULL);
 
 	BScrollView *editor_scroll = new BScrollView("settings scroll", editor,
 		B_FRAME_EVENTS, true, true, B_FANCY_BORDER);
@@ -159,6 +162,7 @@ SettingsWindow::SettingsWindow():
 	editor_view->SetViewUIColor(B_PANEL_BACKGROUND_COLOR);
 	BLayoutBuilder::Group<>(editor_view, B_VERTICAL, 8.0f)
 		.SetInsets(10.0f)
+		.Add(startup_checkbox)
 		.Add(new BStringView("editor description",
 			"Edit Date_settings directly. Keep variable names and quoted values intact."))
 		.Add(editor_scroll);
@@ -215,6 +219,8 @@ void SettingsWindow::MessageReceived(BMessage *message) {
 
 
 void SettingsWindow::loadSettings() {
+	startup_checkbox->SetValue(isStartupLaunchEnabled() ? B_CONTROL_ON : B_CONTROL_OFF);
+
 	BPath path;
 	status_t status = settingsPath(path);
 	if (status != B_OK) {
@@ -312,6 +318,12 @@ status_t SettingsWindow::saveSettings() {
 	status = file.Sync();
 	if (status != B_OK) {
 		setStatus("Unable to finish saving the settings file", status);
+		return status;
+	}
+
+	status = setStartupLaunchEnabled(startup_checkbox->Value() == B_CONTROL_ON);
+	if (status != B_OK) {
+		setStatus("Date settings saved. Startup could not be changed", status);
 		return status;
 	}
 

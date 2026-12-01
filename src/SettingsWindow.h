@@ -3,6 +3,7 @@
 
 #include <Window.h>
 
+class BCheckBox;
 class BStringView;
 class BTextView;
 
@@ -20,6 +21,7 @@ class SettingsWindow: public BWindow {
 		void setStatus(const char *prefix, status_t status = B_OK);
 
 		BTextView *editor;
+		BCheckBox *startup_checkbox;
 		BStringView *status_view;
 };
 

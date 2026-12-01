@@ -13,6 +13,7 @@ SRCS = \
 	src/DateTextView.cpp \
 	src/ReplicantMenu.cpp \
 	src/SettingsWindow.cpp \
+	src/StartupLaunch.cpp \
 	src/AboutWindow.cpp
 
 RDEFS = resources/DateReplicant.rdef
